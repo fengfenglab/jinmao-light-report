@@ -219,3 +219,41 @@
   .dn-controls{margin-top:6px;gap:10px}
   .dn-controls button{font-size:13px;padding:6px 18px}
 }
+
+
+/* 公司介绍两页：仅本项目修正桌面工作室介绍横排挤成窄列，以及矮屏微信底部被页脚遮挡 */
+@media (min-width: 900px) {
+  .pg.studio.studio .inner {
+    flex-direction: column !important;
+    justify-content: center;
+    gap: 18px !important;
+    padding: 8vh 6vw 8vh 4vw;
+  }
+  .pg.studio.studio .inner > .head { flex: none !important; margin-top: 0 !important; width: auto; }
+  .pg.studio.studio .inner > p,
+  .pg.studio.studio .inner > .sth,
+  .pg.studio.studio .inner > .tagl { width: auto; max-width: 640px; }
+}
+@media (max-width: 899px) and (max-height: 800px) {
+  .pg.studio:not(.designer) .stimg {
+    height: calc(var(--H) * .36) !important;
+  }
+  .pg.studio:not(.designer) .inner { padding-bottom: 58px; }
+  .pg.studio:not(.designer) p { line-height: 1.55; margin-top: 2px; }
+  .pg.studio:not(.designer) .tagl { margin-bottom: 4px; }
+  .pg.studio.designer .stimg {
+    width: 30% !important;
+    margin-bottom: 4px !important;
+  }
+  .pg.studio.designer { padding-top: 42px; }
+  .pg.studio.designer .hon {
+    columns: 2;
+    column-gap: 14px;
+  }
+  .pg.studio.designer .hon li {
+    break-inside: avoid;
+    padding: 2px 0;
+    line-height: 1.35;
+    font-size: 10px;
+  }
+}
