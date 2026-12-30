@@ -1,11 +1,21 @@
-/* 白天/夜晚光影对比交互（复用已验证的 v3 机制，适配多页滚动汇报） */
+/* 白天/夜晚光影对比交互（v3 滑块机制 + 视口窗口按需加载与显存释放，适配手机微信 WebKit） */
 (function(){
 'use strict';
 var W=window,D=document;
+var BLANK='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+var LOAD_RADIUS=2;
+var MAX_ACTIVE_PAGES=6; // <= 12 active real images at any moment
+var UNLOAD_DIST=4;      // unload pages at distance >= 4 from current page
+
 function now(){return W.performance&&W.performance.now?W.performance.now():Date.now();}
 function clamp(v){return Math.max(0,Math.min(100,v));}
 
 function initCompare(wrap){
+  if(wrap.getAttribute('data-dn-init')==='1'){
+    return wrap.__dnApi||null;
+  }
+  wrap.setAttribute('data-dn-init','1');
+
   var box=wrap.querySelector('.dn-compare');
   var day=wrap.querySelector('.dn-day');
   var dayClip=wrap.querySelector('.dn-day-clip');
@@ -187,11 +197,204 @@ function initCompare(wrap){
   W.addEventListener('pageshow',function(){resize();render();});
   resize();
   render();
+
+  var api={resize:resize,render:render};
+  wrap.__dnApi=api;
+  return api;
+}
+
+function initWindowLoader(){
+  var pages=Array.prototype.slice.call(D.querySelectorAll('section.pg'));
+  if(!pages.length)return;
+
+  var items=[];
+  for(var i=0;i<pages.length;i++){
+    var pg=pages[i];
+    if(!pg.classList.contains('dn-slide'))continue;
+    var wrap=pg.querySelector('.dn-wrap');
+    if(!wrap)continue;
+    var api=initCompare(wrap);
+    var imgs=Array.prototype.slice.call(wrap.querySelectorAll('img.dn-night, img.dn-day'));
+    var item={idx:i,pg:pg,wrap:wrap,api:api,imgs:imgs,active:false};
+    (function(it){
+      it.imgs.forEach(function(img){
+        img.addEventListener('load',function(){
+          if(img.getAttribute('data-dn-state')==='loading'&&img.src!==BLANK&&img.naturalWidth>0){
+            img.setAttribute('data-dn-state','loaded');
+            if(it.api){
+              it.api.resize();
+              if(W.requestAnimationFrame)W.requestAnimationFrame(it.api.resize);
+            }
+          }
+        });
+        img.addEventListener('error',function(){
+          if(img.getAttribute('data-dn-state')!=='loading')return;
+          var realSrc=img.getAttribute('data-src')||'';
+          if(realSrc&&realSrc.indexOf('data:')!==0&&img.getAttribute('data-dn-retry')!=='1'){
+            img.setAttribute('data-dn-retry','1');
+            var sep=realSrc.indexOf('?')===-1?'?':'&';
+            img.src=realSrc+sep+'r=1';
+          }else{
+            img.setAttribute('data-dn-state','error');
+          }
+        });
+      });
+    })(item);
+    items.push(item);
+  }
+  if(!items.length)return;
+
+  function loadItem(it){
+    it.active=true;
+    for(var j=0;j<it.imgs.length;j++){
+      var img=it.imgs[j];
+      var realSrc=img.getAttribute('data-src');
+      if(!realSrc)continue;
+      var st=img.getAttribute('data-dn-state');
+      if(st==='loaded'||st==='loading')continue;
+      img.setAttribute('data-dn-retry','0');
+      img.setAttribute('data-dn-state','loading');
+      img.loading='eager';
+      img.src=realSrc;
+      if(img.complete&&img.naturalWidth>0&&img.src!==BLANK){
+        img.setAttribute('data-dn-state','loaded');
+        if(it.api)it.api.resize();
+      }
+    }
+  }
+
+  function unloadItem(it){
+    if(!it.active)return;
+    it.active=false;
+    for(var j=0;j<it.imgs.length;j++){
+      var img=it.imgs[j];
+      var st=img.getAttribute('data-dn-state');
+      if(st==='loaded'||st==='loading'||st==='error'){
+        img.setAttribute('data-dn-state','idle');
+        img.loading='lazy';
+        img.src=BLANK;
+      }
+    }
+  }
+
+  function detectCurrentIndex(){
+    var vh=W.innerHeight||D.documentElement.clientHeight||800;
+    var bestIdx=0;
+    var bestOverlap=-1;
+    var bestTopDist=Infinity;
+    for(var i=0;i<pages.length;i++){
+      var r=pages[i].getBoundingClientRect();
+      var overlap=Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0));
+      var topDist=Math.abs(r.top);
+      if(overlap>bestOverlap||(overlap===bestOverlap&&topDist<bestTopDist)){
+        bestOverlap=overlap;
+        bestTopDist=topDist;
+        bestIdx=i;
+      }
+    }
+    return bestIdx;
+  }
+
+  function updateWindow(forcedIdx){
+    var center=(typeof forcedIdx==='number'&&!isNaN(forcedIdx))
+      ?Math.max(0,Math.min(pages.length-1,forcedIdx))
+      :detectCurrentIndex();
+
+    // 1. Unload distant pages first to free GPU/WebKit bitmap memory before loading new ones
+    for(var i=0;i<items.length;i++){
+      var dist=Math.abs(items[i].idx-center);
+      if(dist>=UNLOAD_DIST){
+        unloadItem(items[i]);
+      }
+    }
+
+    // 2. Load pages in [center - LOAD_RADIUS, center + LOAD_RADIUS]
+    for(var k=0;k<items.length;k++){
+      if(Math.abs(items[k].idx-center)<=LOAD_RADIUS){
+        loadItem(items[k]);
+      }
+    }
+
+    // 3. Hard cap active pages at MAX_ACTIVE_PAGES (<= 12 real images) by evicting furthest
+    var activeList=[];
+    for(var a=0;a<items.length;a++){
+      if(items[a].active)activeList.push(items[a]);
+    }
+    if(activeList.length>MAX_ACTIVE_PAGES){
+      activeList.sort(function(x,y){
+        return Math.abs(y.idx-center)-Math.abs(x.idx-center);
+      });
+      while(activeList.length>MAX_ACTIVE_PAGES){
+        unloadItem(activeList.shift());
+      }
+    }
+  }
+
+  // IntersectionObserver for viewport entry
+  if('IntersectionObserver' in W){
+    var io=new IntersectionObserver(function(entries){
+      var hit=false;
+      for(var i=0;i<entries.length;i++){
+        if(entries[i].isIntersecting){hit=true;break;}
+      }
+      if(hit)updateWindow();
+    },{threshold:[0.15,0.55]});
+    for(var p=0;p<pages.length;p++)io.observe(pages[p]);
+  }
+
+  // 120ms throttled scroll + trailing check (WeChat WKWebView inertial scroll fallback)
+  var lastScrollRun=0;
+  var scrollTimer=null;
+  function onScroll(){
+    var t=now();
+    if(t-lastScrollRun>=120){
+      lastScrollRun=t;
+      updateWindow();
+    }
+    if(scrollTimer)clearTimeout(scrollTimer);
+    scrollTimer=setTimeout(function(){
+      lastScrollRun=now();
+      updateWindow();
+    },140);
+  }
+  W.addEventListener('scroll',onScroll,{passive:true});
+
+  // Hashchange & direct jump clicks (plan room dots/list, TOC, chapter dots)
+  function checkHash(){
+    var m=/^#p(\d+)$/.exec(W.location.hash||'');
+    if(m)updateWindow(parseInt(m[1],10)-1);
+    else updateWindow();
+  }
+  W.addEventListener('hashchange',checkHash);
+
+  D.addEventListener('click',function(e){
+    var el=e.target&&e.target.closest?e.target.closest('[data-go], #toc li[data-i], #dots button[data-ci]'):null;
+    if(!el)return;
+    var target=null;
+    if(el.hasAttribute('data-go'))target=parseInt(el.getAttribute('data-go'),10);
+    else if(el.hasAttribute('data-i'))target=parseInt(el.getAttribute('data-i'),10);
+    if(target!==null&&!isNaN(target)){
+      updateWindow(target);
+      setTimeout(function(){updateWindow(target);},350);
+      setTimeout(function(){updateWindow();},800);
+    }else{
+      setTimeout(function(){updateWindow();},250);
+    }
+  },true);
+
+  W.addEventListener('resize',function(){updateWindow();});
+  W.addEventListener('pageshow',function(){updateWindow();});
+
+  // Initial load
+  checkHash();
 }
 
 function boot(){
+  if(W.__dnBooted)return;
+  W.__dnBooted=true;
   var wraps=D.querySelectorAll('.dn-wrap');
   for(var i=0;i<wraps.length;i++)initCompare(wraps[i]);
+  initWindowLoader();
 }
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',boot);else boot();
 })();
