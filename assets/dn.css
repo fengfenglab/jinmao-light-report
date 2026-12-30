@@ -1,0 +1,221 @@
+/* 白天/夜晚光影对比模块（金茂项目独立样式，沿用 wabi 主题色） */
+.dn-slide{background:var(--bg);color:var(--ink)}
+.dn-inner{flex:1;display:flex;flex-direction:column;min-height:0;width:100%;max-width:1160px;margin:0 auto}
+.dn-head{margin:2px 0 8px;flex-shrink:0;padding-right:74px}
+.dn-head .en{font-family:var(--caps);font-style:normal;text-transform:uppercase;letter-spacing:.22em;font-size:13px;color:var(--muted);line-height:1.3}
+.dn-head h2{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.3;letter-spacing:.14em;color:var(--ink);margin-top:2px;display:flex;align-items:baseline;gap:8px}
+.dn-head h2 em{font-style:normal;font-family:var(--sans);font-size:11px;letter-spacing:.16em;color:var(--muted);font-weight:400}
+.dn-wrap{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dn-compare{
+  position:relative;
+  width:100%;
+  max-width:min(100%,calc((var(--H) - 256px) * var(--ar)));
+  max-height:calc(var(--H) - 256px);
+  aspect-ratio:var(--ar);
+  flex-shrink:0;
+  background:var(--panel);
+  overflow:hidden;
+  touch-action:pan-y;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent;
+  cursor:ew-resize;
+  box-shadow:0 12px 32px rgba(47,38,33,.09);
+  border:1px solid color-mix(in srgb,var(--line) 70%,transparent);
+}
+.dn-compare *{
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.dn-night{
+  position:absolute;
+  top:0;right:0;bottom:0;left:0;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+  pointer-events:none;
+  display:block;
+  z-index:1;
+}
+.dn-day-clip{
+  position:absolute;
+  top:0;left:0;bottom:0;
+  width:50%;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:2;
+}
+.dn-day{
+  position:absolute;
+  top:0;left:0;right:auto;bottom:auto;
+  height:100%;
+  max-width:none;
+  display:block;
+  pointer-events:none;
+  object-fit:contain;
+  object-position:center;
+}
+.dn-divider{
+  position:absolute;
+  top:0;bottom:0;
+  left:50%;
+  width:0;
+  transform:translateX(-50%);
+  pointer-events:none;
+  z-index:3;
+}
+.dn-divider::before{
+  content:"";
+  position:absolute;
+  top:0;bottom:0;left:50%;
+  width:1px;
+  transform:translateX(-50%);
+  background:rgba(255,252,247,.94);
+  box-shadow:0 0 0 1px rgba(47,38,33,.18);
+}
+.dn-handle{
+  position:absolute;
+  top:50%;left:50%;
+  width:38px;height:38px;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:rgba(238,234,228,.94);
+  border:1px solid rgba(122,92,70,.55);
+  box-shadow:0 6px 16px rgba(47,38,33,.18);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--ink);
+}
+.dn-handle svg{width:20px;height:20px;display:block}
+.dn-tag{
+  position:absolute;
+  top:10px;
+  z-index:4;
+  pointer-events:none;
+  font-family:var(--sans);
+  font-size:11px;
+  letter-spacing:.16em;
+  color:#f7f3ee;
+  background:rgba(47,38,33,.46);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  padding:4px 9px;
+  border-radius:999px;
+  transition:opacity .2s ease;
+}
+.dn-tag-day{left:10px}
+.dn-tag-night{right:10px}
+.dn-scrubber{
+  position:absolute;
+  top:0;right:0;bottom:0;left:0;
+  inset:0;
+  width:100%;
+  height:100%;
+  margin:0;padding:0;border:0;
+  opacity:0;
+  z-index:10;
+  cursor:ew-resize;
+  -webkit-appearance:none;
+  appearance:none;
+  touch-action:pan-y;
+  background:transparent;
+  font-size:16px;
+}
+.dn-scrubber::-webkit-slider-runnable-track{width:100%;height:100%;background:transparent;border:0}
+.dn-scrubber::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  appearance:none;
+  width:64px;
+  height:var(--dn-h, 100vh);
+  margin-top:0;
+  background:transparent;
+  border:0;border-radius:0;
+}
+.dn-scrubber::-moz-range-track{width:100%;height:100%;background:transparent;border:0}
+.dn-scrubber::-moz-range-thumb{width:64px;height:100vh;border:0;background:transparent}
+.dn-fine{
+  width:100%;
+  margin-top:6px;
+  display:flex;
+  align-items:center;
+  padding:0 2px;
+  flex-shrink:0;
+}
+.dn-mini{
+  -webkit-appearance:none;
+  appearance:none;
+  display:block;
+  width:100%;
+  height:30px;
+  margin:0;padding:0;
+  background:transparent;
+  cursor:ew-resize;
+  touch-action:pan-y;
+  -webkit-tap-highlight-color:transparent;
+}
+.dn-mini::-webkit-slider-runnable-track{height:2px;background:#c8bfb3;border-radius:2px}
+.dn-mini::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  appearance:none;
+  width:20px;height:20px;
+  margin-top:-9px;
+  border:1px solid rgba(122,92,70,.65);
+  border-radius:50%;
+  background:var(--bg);
+  box-shadow:0 2px 6px rgba(47,38,33,.14);
+}
+.dn-mini::-moz-range-track{height:2px;background:#c8bfb3;border-radius:2px}
+.dn-mini::-moz-range-thumb{width:18px;height:18px;border:1px solid rgba(122,92,70,.65);border-radius:50%;background:var(--bg)}
+.dn-scrubber:focus,.dn-mini:focus{outline:none}
+.dn-mini:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dn-controls{
+  margin-top:4px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  flex-shrink:0;
+}
+.dn-controls button{
+  appearance:none;
+  border:1px solid var(--line);
+  background:transparent;
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:12px;
+  letter-spacing:.14em;
+  padding:5px 14px;
+  border-radius:999px;
+  cursor:pointer;
+  transition:background .2s,border-color .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.dn-controls button.active,.dn-controls button:hover{
+  background:var(--panel);
+  border-color:rgba(122,92,70,.52);
+}
+@media (max-height: 700px){
+  .dn-head{margin:0 0 6px}
+  .dn-head .en{font-size:11px}
+  .dn-head h2{font-size:18px}
+  .dn-handle{width:34px;height:34px}
+  .dn-handle svg{width:18px;height:18px}
+  .dn-fine{margin-top:4px}
+  .dn-mini{height:26px}
+  .dn-controls{margin-top:2px;gap:6px}
+  .dn-controls button{font-size:11px;padding:4px 12px}
+  }
+@media (min-width: 900px){
+  .plan.has-rooms .pframe{min-width:0;max-width:100%;height:auto;max-height:calc(var(--H) - 180px)}
+  .dn-head{margin:4px 0 12px}
+  .dn-head .en{font-size:14px}
+  .dn-head h2{font-size:24px}
+  .dn-handle{width:42px;height:42px}
+  .dn-fine{margin-top:10px}
+  .dn-controls{margin-top:6px;gap:10px}
+  .dn-controls button{font-size:13px;padding:6px 18px}
+}
