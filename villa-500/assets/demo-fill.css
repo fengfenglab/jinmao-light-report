@@ -1,0 +1,538 @@
+/* Desktop recording demo overrides — all page types.
+   Larger type, less cream void, issues photos up & big. Phone demo untouched. */
+
+:root{
+  --pad:40px !important;
+  --top:48px !important;
+  --bot:44px !important;
+}
+
+body{font-size:17px !important}
+
+.ph img{opacity:1 !important}
+
+.pg{
+  height:var(--H);
+  min-height:var(--H);
+  overflow:hidden;
+  padding:calc(var(--top) + env(safe-area-inset-top)) 40px calc(var(--bot) + 6px + env(safe-area-inset-bottom)) !important;
+}
+
+/* ——— Global type (all slides) ——— */
+.pg .head{margin:0 0 10px !important}
+.pg .head h2{
+  font-size:26px !important;
+  letter-spacing:.2em !important;
+  line-height:1.3 !important;
+}
+.t-french .pg .head h2{
+  font-size:24px !important;
+  letter-spacing:.32em !important;
+  padding-left:.32em !important;
+}
+.pg .head.long h2{font-size:24px !important}
+.pg .head .en,
+.pg .head .en.mix em{font-size:18px !important}
+.t-french .pg .head .en.mix em{font-size:22px !important}
+.t-french .pg .head .en.mix b{font-size:13px !important;letter-spacing:.36em !important}
+.pg .head .idx{font-size:13px !important;margin:0 10px 0 0 !important;float:none;display:inline}
+.pg .head .cap{font-size:12px !important;letter-spacing:.22em !important;margin:0 0 4px !important}
+.pg .body p,
+.pg p{font-size:16px !important;line-height:1.8 !important}
+
+.demo-badge{letter-spacing:.28em;font-size:12px}
+.demo-tip{display:none}
+
+/* Undo desktop’s fat left-title column for content templates */
+.pg.issues .inner,
+.pg.swipe .inner,
+.pg.plan .inner,
+.pg.grid .inner,
+.pg.concept .inner,
+.pg.goals .inner,
+.pg.vertical .inner,
+.pg.material .inner,
+.pg.contents .inner{
+  flex-direction:column !important;
+  gap:0 !important;
+  min-height:0;
+  height:calc(var(--H) - var(--top) - var(--bot) - 10px) !important;
+}
+.pg.issues .inner>.head,
+.pg.swipe .inner>.head,
+.pg.plan .inner>.head,
+.pg.grid .inner>.head,
+.pg.concept .inner>.head,
+.pg.goals .inner>.head,
+.pg.vertical .inner>.head,
+.pg.material .inner>.head,
+.pg.contents .inner>.head{
+  flex:none !important;
+  width:auto !important;
+  margin:0 0 10px !important;
+}
+
+/* ——— Cover ——— */
+.t-french .frtop{font-size:11px !important;letter-spacing:.4em !important;top:88px !important}
+.t-french .frtop span{font-size:13px !important;margin-top:10px !important}
+.t-french .frame{
+  top:150px !important;
+  width:min(42%,420px) !important;
+}
+.t-french .frtitle{
+  top:calc(150px + min(42vw,420px) * 1.25 + 36px) !important;
+  width:min(42%,420px) !important;
+  gap:12px !important;
+}
+.t-french .frtitle b{font-size:12px !important;letter-spacing:.5em !important}
+.t-french .frtitle em{font-size:32px !important}
+.t-french .cf .zh{font-size:15px !important;letter-spacing:.4em !important;bottom:calc(var(--bot) + 48px) !important}
+.t-french .frfoot{font-size:13px !important;bottom:calc(var(--bot) + 22px) !important}
+
+/* ——— Contents ——— */
+.pg.contents .clist button{padding:16px 0 10px !important}
+.pg.contents .clist b{font-size:28px !important}
+.pg.contents .clist span{font-size:18px !important;letter-spacing:.18em !important}
+.pg.contents .clist em{font-size:11px !important;margin-top:6px !important}
+.pg.contents .clist i{font-size:12px !important}
+.pg.contents .clist.compact button,
+.pg.contents .clist.tight>li>button{padding:14px 0 10px !important}
+.pg.contents .clist.compact b,
+.pg.contents .clist.tight b{font-size:26px !important}
+.pg.contents .clist.compact span,
+.pg.contents .clist.tight span{font-size:17px !important}
+.pg.contents .cfl button{font-size:12px !important;padding:5px 12px !important}
+.pg.contents .ctip{font-size:12px !important;margin-top:18px !important}
+
+/* ——— Studio about + designer ——— */
+.pg.studio{
+  flex-direction:row !important;
+  align-items:stretch !important;
+  gap:0 !important;
+  padding-left:0 !important;
+  padding-right:0 !important;
+}
+.pg.studio .stimg{
+  width:44% !important;
+  height:auto !important;
+  max-height:none !important;
+  margin:0 !important;
+  flex:none !important;
+  align-self:stretch !important;
+}
+.pg.studio .stimg img{
+  object-fit:cover !important;
+  width:100% !important;
+  height:100% !important;
+  position:absolute !important;
+  inset:0;
+}
+.pg.studio .inner{
+  flex:1 1 auto !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:center !important;
+  padding:4vh 4.5vw 4vh 3.5vw !important;
+  min-width:0;
+  overflow:auto;
+  height:auto !important;
+  max-width:none !important;
+}
+.pg.studio .head{margin:0 0 14px !important}
+.pg.studio .head h2{
+  font-size:40px !important;
+  letter-spacing:.22em !important;
+}
+.t-french .pg.studio .head h2{
+  font-size:36px !important;
+  letter-spacing:.28em !important;
+}
+.pg.studio .head .en.mix em{font-size:28px !important}
+.pg.studio .tagl{
+  font-size:15px !important;
+  line-height:1.7 !important;
+  margin:0 0 18px !important;
+  max-width:36em;
+}
+.pg.studio .sth{
+  margin:8px 0 10px !important;
+  padding-top:14px !important;
+}
+.pg.studio .sth b{font-size:18px !important;letter-spacing:.2em !important}
+.pg.studio p{
+  font-size:16.5px !important;
+  line-height:1.9 !important;
+  margin-top:8px !important;
+  max-width:38em;
+}
+
+/* Designer portrait page */
+.pg.studio.designer{
+  padding-top:0 !important;
+}
+.pg.studio.designer .stimg{
+  width:34% !important;
+  background:#efebe4;
+}
+.pg.studio.designer .stimg img{
+  object-fit:contain !important;
+  object-position:center bottom !important;
+  position:absolute !important;
+}
+.pg.studio.designer .inner{
+  justify-content:center !important;
+  padding:5vh 4vw 4vh 3vw !important;
+}
+.pg.studio.designer .head h2{font-size:38px !important}
+.pg.studio.designer p{
+  font-size:17px !important;
+  line-height:1.75 !important;
+  margin-top:6px !important;
+}
+.pg.studio.designer .honl{
+  font-size:16px !important;
+  margin-top:18px !important;
+  letter-spacing:.12em !important;
+}
+.pg.studio.designer .hon{
+  columns:2 !important;
+  column-gap:28px !important;
+  margin-top:10px !important;
+}
+.pg.studio.designer .hon li{
+  font-size:14.5px !important;
+  padding:7px 0 !important;
+  line-height:1.55 !important;
+  break-inside:avoid;
+}
+
+/* ——— Section chapter ——— */
+.pg.section .stext{padding:0 5% !important;max-width:560px !important}
+.pg.section h2{font-size:42px !important;letter-spacing:.2em !important}
+.pg.section .en{font-size:24px !important}
+.pg.section .no{font-size:84px !important}
+.pg.section blockquote{font-size:16px !important;line-height:1.7 !important}
+
+/* ——— Concept ——— */
+.pg.concept .tri{
+  width:min(720px, calc((var(--H) - 130px) * 1.08)) !important;
+  flex:1 1 auto !important;
+  min-height:0 !important;
+  margin:0 auto !important;
+}
+.pg.concept .node h3{font-size:18px !important;letter-spacing:.28em !important;margin-top:12px !important}
+.pg.concept .node .en{font-size:14px !important}
+
+/* ——— Goals ——— */
+.pg.goals .glist li{
+  padding:22px 0 !important;
+  grid-template-columns:120px 1fr !important;
+  gap:20px !important;
+}
+.pg.goals .fl b{font-size:36px !important}
+.pg.goals .fl span{font-size:13px !important}
+.pg.goals h4{font-size:18px !important}
+.pg.goals p{font-size:16px !important;line-height:1.75 !important}
+
+/* ——— Issues / 户型分析 ——— */
+.pg.issues .inner{
+  display:grid !important;
+  grid-template-columns:minmax(0,1.25fr) minmax(340px,.9fr) !important;
+  grid-template-rows:auto auto minmax(0,1fr) !important;
+  column-gap:32px !important;
+  row-gap:12px !important;
+  align-content:stretch !important;
+}
+.pg.issues .head{
+  grid-column:1 / -1 !important;
+  grid-row:1 !important;
+}
+.pg.issues .pframe,
+.pg.issues figure[data-plan]{
+  grid-column:1 !important;
+  grid-row:2 / 4 !important;
+  align-self:stretch !important;
+  justify-self:stretch !important;
+  width:100% !important;
+  max-width:none !important;
+  height:100% !important;
+  max-height:none !important;
+  min-height:0 !important;
+  aspect-ratio:auto !important;
+  margin:0 !important;
+  flex:1 1 auto !important;
+  position:relative !important;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.pg.issues .pframe img,
+.pg.issues figure[data-plan] img{
+  position:absolute !important;
+  inset:0;
+  width:100%;
+  height:100% !important;
+  object-fit:contain !important;
+  padding:8px;
+}
+/* bullets high in right column */
+.pg.issues .probs{
+  grid-column:2 !important;
+  grid-row:2 !important;
+  margin:0 !important;
+  align-self:start !important;
+  overflow:visible !important;
+}
+.pg.issues .probs li{
+  padding:12px 0 !important;
+  font-size:17px !important;
+  line-height:1.65 !important;
+  gap:14px !important;
+}
+.pg.issues .probs i{
+  font-size:22px !important;
+  min-width:1.5em !important;
+}
+/* photos directly under bullets, large */
+.pg.issues .photos{
+  grid-column:2 !important;
+  grid-row:3 !important;
+  margin:4px 0 0 !important;
+  align-self:start !important;
+  gap:14px !important;
+  grid-template-columns:1fr 1fr !important;
+  width:100%;
+}
+.pg.issues .photos .ph{
+  aspect-ratio:4/3 !important;
+  min-height:160px !important;
+  height:auto !important;
+  max-height:220px !important;
+}
+.pg.issues .photos .ph img{
+  position:absolute !important;
+  inset:0;
+  width:100%;
+  height:100% !important;
+  object-fit:cover !important;
+}
+
+/* ——— Swipe / plans ——— */
+.pg.swipe .inner,
+.pg.plan .inner{
+  display:flex !important;
+  flex-direction:column !important;
+}
+.pg.swipe .swtabs{margin-bottom:6px;flex:none}
+.pg.swipe .swtabs button{
+  font-size:14px !important;
+  padding:10px 0 8px !important;
+  letter-spacing:.12em !important;
+}
+.pg.swipe .swtrack{
+  flex:1 1 auto !important;
+  min-height:0 !important;
+  display:flex;
+}
+.pg.swipe .sws{
+  display:flex !important;
+  flex-direction:column !important;
+  min-height:0 !important;
+  height:100% !important;
+  flex:0 0 100%;
+}
+.pg.swipe .swf,
+.pg.swipe figure[data-plan],
+.pg.plan .pframe,
+.pg.plan figure[data-plan]{
+  flex:1 1 auto !important;
+  width:100% !important;
+  max-height:none !important;
+  min-height:0 !important;
+  aspect-ratio:auto !important;
+  margin:0 !important;
+  position:relative !important;
+  height:auto !important;
+}
+.pg.swipe .swf img,
+.pg.swipe figure[data-plan] img,
+.pg.plan .pframe img,
+.pg.plan figure[data-plan] img{
+  position:absolute !important;
+  inset:0;
+  width:100%;
+  height:100% !important;
+  object-fit:contain !important;
+  padding:8px;
+}
+.pg.swipe .swc{
+  flex:0 0 auto !important;
+  max-height:110px;
+  overflow:auto;
+  padding:10px 0 0 !important;
+}
+.pg.swipe .swc:empty{display:none;max-height:0;padding:0 !important}
+.pg.swipe .swc p{font-size:15px !important;line-height:1.65 !important}
+.pg.swipe .swc ol li{font-size:14px !important;padding:3px 0 !important}
+.pg.swipe .swdots{padding-top:8px;flex:none}
+
+.pg.plan.has-rooms .pwrap{
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) 240px !important;
+  gap:0 24px !important;
+  align-items:stretch !important;
+  flex:1 1 auto !important;
+  min-height:0 !important;
+  height:auto !important;
+}
+.pg.plan.has-rooms .pframe{
+  grid-row:1 / span 3 !important;
+  height:100% !important;
+}
+.pg.plan .rooms button{font-size:14px !important;padding:7px 0 !important}
+.pg.plan .floors button{font-size:13px !important;padding:5px 12px !important}
+
+.pg.issues figure[data-plan],
+.pg.swipe figure[data-plan],
+.pg.plan figure[data-plan]{
+  flex:1 1 auto !important;
+  flex-shrink:1 !important;
+}
+
+/* ——— Grid / mood ——— */
+.t-french .pg.grid .gwrap,
+.pg.grid .gwrap{
+  flex:1;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+}
+.t-french .pg.grid .g,
+.pg.grid .g{
+  flex:1 1 auto !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  grid-template-columns:repeat(12,minmax(0,1fr)) !important;
+  grid-template-rows:1.15fr 1fr !important;
+  gap:12px !important;
+  align-content:stretch !important;
+  align-items:stretch !important;
+}
+.t-french .pg.grid .g .ph,
+.pg.grid .g .ph{
+  position:relative !important;
+  overflow:hidden !important;
+  margin:0 !important;
+  align-self:stretch !important;
+  min-height:0 !important;
+  height:auto !important;
+  aspect-ratio:auto !important;
+  grid-row:auto !important;
+}
+.t-french .pg.grid.g6 .g .ph:nth-child(1),
+.pg.grid.g6 .g .ph:nth-child(1){grid-column:1 / span 7 !important;grid-row:1 !important}
+.t-french .pg.grid.g6 .g .ph:nth-child(2),
+.pg.grid.g6 .g .ph:nth-child(2){grid-column:8 / span 5 !important;grid-row:1 !important}
+.t-french .pg.grid.g6 .g .ph:nth-child(3),
+.pg.grid.g6 .g .ph:nth-child(3){grid-column:1 / span 4 !important;grid-row:2 !important}
+.t-french .pg.grid.g6 .g .ph:nth-child(4),
+.pg.grid.g6 .g .ph:nth-child(4){grid-column:5 / span 4 !important;grid-row:2 !important}
+.t-french .pg.grid.g6 .g .ph:nth-child(5),
+.pg.grid.g6 .g .ph:nth-child(5){grid-column:9 / span 4 !important;grid-row:2 !important;display:block !important}
+.t-french .pg.grid.g6 .g .ph:nth-child(n+6),
+.pg.grid.g6 .g .ph:nth-child(n+6){display:none !important}
+
+.t-french .pg.grid.g2 .g,
+.pg.grid.g2 .g{grid-template-rows:1fr !important}
+.t-french .pg.grid.g2 .g .ph:nth-child(1),
+.pg.grid.g2 .g .ph:nth-child(1){grid-column:1 / span 7 !important;grid-row:1 !important}
+.t-french .pg.grid.g2 .g .ph:nth-child(2),
+.pg.grid.g2 .g .ph:nth-child(2){grid-column:8 / span 5 !important;grid-row:1 !important;display:block !important}
+
+.t-french .pg.grid.g3 .g,
+.pg.grid.g3 .g{grid-template-rows:1.1fr .9fr !important}
+.t-french .pg.grid.g3 .g .ph:nth-child(1),
+.pg.grid.g3 .g .ph:nth-child(1){grid-column:1 / span 12 !important;grid-row:1 !important}
+.t-french .pg.grid.g3 .g .ph:nth-child(2),
+.pg.grid.g3 .g .ph:nth-child(2){grid-column:1 / span 6 !important;grid-row:2 !important}
+.t-french .pg.grid.g3 .g .ph:nth-child(3),
+.pg.grid.g3 .g .ph:nth-child(3){grid-column:7 / span 6 !important;grid-row:2 !important;display:block !important}
+
+.pg.grid .g .ph img{
+  position:absolute !important;
+  inset:0;
+  width:100%;
+  height:100% !important;
+  object-fit:cover !important;
+  padding:0 !important;
+}
+
+/* ——— Vertical / material / ending ——— */
+.pg.vertical .vdiag{
+  height:calc(var(--H) - var(--top) - var(--bot) - 140px) !important;
+}
+.pg.vertical .vnotes li{font-size:14px !important;padding:7px 0 !important}
+.pg.vertical .vl b{font-size:22px !important}
+
+.pg.material .items{flex:1;align-content:center}
+.pg.material .it h4{font-size:16px !important}
+.pg.material .it p{font-size:14px !important}
+.pg.material .it .ph{max-height:calc(var(--H) - 260px) !important}
+
+.pg.about .atext{max-width:42% !important;padding:6vh 4vw !important}
+.pg.about h2{font-size:72px !important}
+.pg.about .slogan{font-size:18px !important}
+.pg.about dl{font-size:15px !important}
+.pg.about .studio{font-size:22px !important;margin-top:22px !important}
+.pg.about .qr img{width:128px;height:128px}
+.pg.about .qr span{font-size:12px !important}
+
+/* ——— v7b denser studio / bigger issues photos ——— */
+.pg.studio .inner{
+  justify-content:space-evenly !important;
+  padding:3.5vh 4vw 3.5vh 3.2vw !important;
+}
+.pg.studio .head h2{font-size:46px !important}
+.t-french .pg.studio .head h2{font-size:42px !important;letter-spacing:.26em !important}
+.pg.studio .head .en.mix em{font-size:32px !important}
+.pg.studio .tagl{font-size:16.5px !important;margin-bottom:8px !important}
+.pg.studio .sth{margin:4px 0 6px !important;padding-top:10px !important}
+.pg.studio .sth b{font-size:20px !important}
+.pg.studio p{
+  font-size:18px !important;
+  line-height:1.85 !important;
+  margin-top:10px !important;
+  max-width:42em !important;
+}
+
+.pg.studio.designer .inner{
+  justify-content:space-evenly !important;
+  padding:3vh 3.5vw !important;
+}
+.pg.studio.designer .head{margin:0 0 8px !important}
+.pg.studio.designer .head h2{font-size:44px !important}
+.pg.studio.designer p{
+  font-size:19px !important;
+  line-height:1.7 !important;
+  margin-top:8px !important;
+}
+.pg.studio.designer .honl{font-size:18px !important;margin-top:10px !important}
+.pg.studio.designer .hon li{
+  font-size:16px !important;
+  padding:9px 0 !important;
+}
+
+.pg.issues .probs li{font-size:18.5px !important;padding:14px 0 !important;line-height:1.7 !important}
+.pg.issues .probs i{font-size:24px !important}
+.pg.issues .photos{
+  align-self:stretch !important;
+  margin-top:8px !important;
+}
+.pg.issues .photos .ph{
+  min-height:200px !important;
+  max-height:none !important;
+  height:min(28vh,260px) !important;
+  aspect-ratio:auto !important;
+}
+.pg.issues .head h2{font-size:28px !important}
+.t-french .pg.issues .head h2{font-size:26px !important}
